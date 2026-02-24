@@ -504,6 +504,9 @@ class BaseMLPipeline:
             coefs = np.abs(best_pipeline.named_steps["clf"].coef_[0])
             importances_series = pd.Series(coefs, index=selected_features)
             metrics["top_features"] = importances_series.sort_values(ascending=False)
+            # Store signed coefficients for direction interpretation (positive = increases PTS odds, negative = decreases)
+            signed_coefs = best_pipeline.named_steps["clf"].coef_[0]
+            metrics["signed_coefficients"] = pd.Series(signed_coefs, index=selected_features)
         self.metrics_ = metrics
         self.pipeline = best_pipeline
         return search
@@ -634,20 +637,35 @@ class BaseMLPipeline:
                     # Feature importance / coefficients
                     if self.metrics_.get("top_features", None) is not None:
                         all_feats_series = self.metrics_["top_features"]
+                        signed_coefs = self.metrics_.get("signed_coefficients", None)
                         # Preview
                         f.write("\nTOP FEATURES PREVIEW (first 20 shown):\n")
                         f.write("-" * 45 + "\n")
                         preview = all_feats_series.head(20)
                         f.write(preview.to_string() + "\n\n")
-                        # Full list
+                        # Full list with direction for signed coefficients
                         f.write("FULL RANKED FEATURE LIST:\n")
                         f.write("-" * 45 + "\n")
-                        f.write(all_feats_series.to_string() + "\n\n")
+                        if signed_coefs is not None:
+                            f.write("Feature, Importance (abs), Coefficient (signed), Direction\n")
+                            f.write("-" * 45 + "\n")
+                            for feature, importance in all_feats_series.items():
+                                coef = signed_coefs[feature]
+                                direction = "INCREASES PTS" if coef > 0 else "DECREASES PTS"
+                                f.write(f"{feature:60s} | {importance:10.6f} | {coef:10.6f} | {direction}\n")
+                            f.write("\n")
+                        else:
+                            f.write(all_feats_series.to_string() + "\n\n")
                         selected_features = all_feats_series.index.tolist()
                         f.write("ALL SELECTED FEATURES (ordered):\n")
                         f.write("-" * 45 + "\n")
                         for i, feature in enumerate(selected_features, 1):
-                            f.write(f"{i:3d}. {feature}\n")
+                            if signed_coefs is not None:
+                                coef = signed_coefs[feature]
+                                direction = "[+]" if coef > 0 else "[-]"
+                                f.write(f"{i:3d}. {feature:55s} {direction}\n")
+                            else:
+                                f.write(f"{i:3d}. {feature}\n")
 
         if model_path is not None:
             print(f"Final model saved to: {model_path}")
@@ -1005,7 +1023,7 @@ def aggregate_feature_usage(feature_usage, ml_dir, top_n=None):
         feature_usage (dict):
             Keys are model names (str).
             Values are lists of dicts with keys:
-                {'seed': int, 'features': list of str (ordered by importance)}
+                {'seed': int, 'features': list of str (ordered by importance), 'signed_coefficients': dict (optional, for LR)}
         ml_dir (str): Base training output directory.
         top_n (int or None): If provided, only consider top N features from each seed
 
@@ -1027,12 +1045,17 @@ def aggregate_feature_usage(feature_usage, ml_dir, top_n=None):
 
         # Collect all features and ranks
         rank_maps = []  # list of dict(feature -> rank index starting at 1)
+        coef_maps = []  # list of dict(feature -> signed coefficient) for LR models
+        has_coefs = False
         for rec in records:
             feats = rec["features"]
             if top_n is not None:
                 feats = feats[:top_n]
             rank_map = {f: i + 1 for i, f in enumerate(feats)}
             rank_maps.append(rank_map)
+            if "signed_coefficients" in rec:
+                coef_maps.append(rec["signed_coefficients"])
+                has_coefs = True
 
         # Count occurrences
         all_features = [f for rm in rank_maps for f in rm.keys()]
@@ -1042,18 +1065,23 @@ def aggregate_feature_usage(feature_usage, ml_dir, top_n=None):
         rows = []
         for feat, cnt in counter.items():
             ranks = [rm[feat] for rm in rank_maps if feat in rm]
-            rows.append(
-                {
-                    "feature": feat,
-                    "count": cnt,
-                    "proportion": cnt / n_seeds,
-                    "in_all_seeds": cnt == n_seeds,
-                    "mean_rank": float(np.mean(ranks)),
-                    "median_rank": float(np.median(ranks)),
-                    "best_rank": int(np.min(ranks)),
-                    "worst_rank": int(np.max(ranks)),
-                }
-            )
+            row_dict = {
+                "feature": feat,
+                "count": cnt,
+                "proportion": cnt / n_seeds,
+                "in_all_seeds": cnt == n_seeds,
+                "mean_rank": float(np.mean(ranks)),
+                "median_rank": float(np.median(ranks)),
+                "best_rank": int(np.min(ranks)),
+                "worst_rank": int(np.max(ranks)),
+            }
+            # Add mean signed coefficient and direction if available (for LR)
+            if has_coefs:
+                coefs = [cm[feat] for cm in coef_maps if feat in cm]
+                if coefs:
+                    row_dict["mean_signed_coef"] = float(np.mean(coefs))
+                    row_dict["direction"] = "INCREASES_PTS" if np.mean(coefs) > 0 else "DECREASES_PTS"
+            rows.append(row_dict)
 
         df = pd.DataFrame(rows).sort_values(
             ["in_all_seeds", "count", "mean_rank"], ascending=[False, False, True]
@@ -1067,7 +1095,11 @@ def aggregate_feature_usage(feature_usage, ml_dir, top_n=None):
         report_lines.append(f"Seeds analyzed: {n_seeds}")
         report_lines.append("Top recurring features (first 15 shown):")
         head_df = df.head(15)
-        report_lines.append(head_df.to_string(index=False))
+        # Format output with direction indicator if available
+        if has_coefs and "direction" in df.columns:
+            report_lines.append(head_df.to_string(index=False))
+        else:
+            report_lines.append(head_df.to_string(index=False))
         report_lines.append("-" * 50)
 
     # Write consolidated report
@@ -1348,6 +1380,8 @@ def main():
             holdout_roc_data[name].append((test_fpr, test_tpr, test_auc_val, seed))
 
             # Feature importances/coefficients after fit
+            top_series = None
+            signed_coefs_series = None
             if (
                 hasattr(final_model.pipeline.named_steps["clf"], "feature_importances_")
                 and "select" in final_model.pipeline.named_steps
@@ -1394,8 +1428,12 @@ def main():
                 top_series = pd.Series(coefs, index=selected_features).sort_values(
                     ascending=False
                 )
+                # Store signed coefficients for direction interpretation
+                signed_coefs = final_model.pipeline.named_steps["clf"].coef_[0]
+                signed_coefs_series = pd.Series(signed_coefs, index=selected_features)
             else:
                 top_series = None
+                signed_coefs_series = None
 
             final_model.metrics_ = {
                 "best_params": chosen_params,
@@ -1422,10 +1460,11 @@ def main():
             }
             if top_series is not None:
                 final_model.metrics_["top_features"] = top_series
-                # Record ordered list for feature usage aggregation
-                feature_usage[name].append(
-                    {"seed": seed, "features": top_series.index.tolist()}
-                )
+                # Record ordered list for feature usage aggregation (includes signed coefficients if LR)
+                feature_record = {"seed": seed, "features": top_series.index.tolist()}
+                if signed_coefs_series is not None:
+                    feature_record["signed_coefficients"] = signed_coefs_series.to_dict()
+                feature_usage[name].append(feature_record)
             else:
                 # Still record placeholder to keep seed count alignment (optional)
                 feature_usage[name].append({"seed": seed, "features": []})
