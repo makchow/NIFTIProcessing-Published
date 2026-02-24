@@ -3,14 +3,14 @@ ML Pipeline Comprehensive Report
 
 NESTED CROSS-VALIDATION RESULTS (Unbiased Performance)
 -------------------------------------------------------
-Mean test accuracy: 0.745 ± 0.084
-All test accuracies: [0.5882352941176471, 0.8235294117647058, 0.8125, 0.75, 0.75]
+Mean test accuracy: 0.646 ± 0.023
+All test accuracies: [0.6470588235294118, 0.6470588235294118, 0.625, 0.625, 0.6875]
 Best hyperparameters per fold:
-  Fold 1: {'clf__C': 0.1, 'clf__penalty': 'l2', 'select__k': 10}
-  Fold 2: {'clf__C': 1, 'clf__penalty': 'l2', 'select__k': 20}
+  Fold 1: {'clf__C': 0.1, 'clf__penalty': 'l2', 'select__k': 20}
+  Fold 2: {'clf__C': 10, 'clf__penalty': 'l2', 'select__k': 20}
   Fold 3: {'clf__C': 1, 'clf__penalty': 'l2', 'select__k': 10}
-  Fold 4: {'clf__C': 10, 'clf__penalty': 'l2', 'select__k': 40}
-  Fold 5: {'clf__C': 0.1, 'clf__penalty': 'l2', 'select__k': 20}
+  Fold 4: {'clf__C': 0.1, 'clf__penalty': 'l2', 'select__k': 40}
+  Fold 5: {'clf__C': 1, 'clf__penalty': 'l2', 'select__k': 20}
 
 FINAL MODEL RESULTS
 ---------------------------------------------
@@ -18,113 +18,113 @@ Best hyperparameters: {'clf__C': 1, 'clf__penalty': 'l2', 'select__k': 20}
 
 TRAINING SET PERFORMANCE
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Accuracy: 0.908
+Accuracy: 0.846
 Confusion Matrix:
-[[33  1]
- [ 5 26]]
+[[31  3]
+ [ 7 24]]
 Classification Report:
               precision    recall  f1-score   support
 
-           0       0.87      0.97      0.92        34
-           1       0.96      0.84      0.90        31
+           0       0.82      0.91      0.86        34
+           1       0.89      0.77      0.83        31
 
-    accuracy                           0.91        65
-   macro avg       0.92      0.90      0.91        65
-weighted avg       0.91      0.91      0.91        65
+    accuracy                           0.85        65
+   macro avg       0.85      0.84      0.84        65
+weighted avg       0.85      0.85      0.85        65
 
-Precision: 0.963
-Recall: 0.839
-Specificity: 0.971
-F1: 0.897
-Auc: 0.933
+Precision: 0.889
+Recall: 0.774
+Specificity: 0.912
+F1: 0.828
+Auc: 0.887
 
 HOLD-OUT TEST SET PERFORMANCE (20%)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Accuracy: 0.706
-Precision: 0.800
+Accuracy: 0.647
+Precision: 0.667
 Recall: 0.500
-Specificity: 0.889
-F1 score: 0.615
-ROC AUC: 0.736
+Specificity: 0.778
+F1 score: 0.571
+ROC AUC: 0.556
 Confusion Matrix:
-[[8 1]
+[[7 2]
  [4 4]]
 Classification Report:
               precision    recall  f1-score   support
 
-           0       0.67      0.89      0.76         9
-           1       0.80      0.50      0.62         8
+           0       0.64      0.78      0.70         9
+           1       0.67      0.50      0.57         8
 
-    accuracy                           0.71        17
-   macro avg       0.73      0.69      0.69        17
-weighted avg       0.73      0.71      0.69        17
+    accuracy                           0.65        17
+   macro avg       0.65      0.64      0.64        17
+weighted avg       0.65      0.65      0.64        17
 
 
 TOP FEATURES PREVIEW (first 20 shown):
 ---------------------------------------------
-gcs                                                                     1.303262
-keppra                                                                  0.450269
-cerebrum_limbiclobe_ngtdm_Coarseness_RL_absdiff                         0.380850
-cerebrum_temporallobe_glszm_LargeAreaLowGrayLevelEmphasis_RL_absdiff    0.256528
-rightcerebrum_temporallobe_glcm_Imc2                                    0.234146
-cerebrum_sub-lobar_firstorder_Median_RL_absdiff                         0.188874
-cerebrum_sub-lobar_firstorder_Mean_RL_absdiff                           0.185506
-cerebrum_sub-lobar_firstorder_RootMeanSquared_RL_absdiff                0.183474
-cerebrum_temporallobe_firstorder_RootMeanSquared_RL_absdiff             0.177937
-cerebrum_sub-lobar_firstorder_Energy_RL_absdiff                         0.155198
-cerebrum_sub-lobar_firstorder_TotalEnergy_RL_absdiff                    0.155198
-cerebrum_temporallobe_firstorder_Energy_RL_absdiff                      0.133828
-cerebrum_temporallobe_firstorder_TotalEnergy_RL_absdiff                 0.133828
-cerebrum_frontallobe_glszm_LargeAreaHighGrayLevelEmphasis_RL_absdiff    0.130250
-cerebrum_frontallobe_glszm_LargeAreaEmphasis_RL_absdiff                 0.119830
-cerebrum_frontallobe_glszm_ZoneVariance_RL_absdiff                      0.117010
-cerebrum_frontallobe_glszm_LargeAreaLowGrayLevelEmphasis_RL_absdiff     0.071956
-cerebrum_temporallobe_firstorder_90Percentile_RL_absdiff                0.055676
-cerebrum_temporallobe_glszm_ZoneVariance_RL_absdiff                     0.017751
-cerebrum_temporallobe_glszm_LargeAreaEmphasis_RL_absdiff                0.016901
+cerebrum_limbiclobe_ngtdm_Coarseness_RL_absdiff                         0.507890
+cerebrum_sub-lobar_firstorder_Mean_RL_absdiff                           0.445481
+cerebrum_temporallobe_glcm_Autocorrelation_RL_absdiff                   0.400313
+rightcerebrum_temporallobe_glcm_Imc2                                    0.381202
+cerebrum_sub-lobar_firstorder_Median_RL_absdiff                         0.353233
+cerebrum_frontallobe_glszm_LargeAreaLowGrayLevelEmphasis_RL_absdiff     0.352847
+cerebrum_temporallobe_gldm_HighGrayLevelEmphasis_RL_absdiff             0.273946
+cerebrum_frontallobe_glszm_LargeAreaEmphasis_RL_absdiff                 0.244618
+cerebrum_frontallobe_glszm_ZoneVariance_RL_absdiff                      0.241206
+cerebrum_sub-lobar_firstorder_RootMeanSquared_RL_absdiff                0.211967
+cerebrum_temporallobe_glszm_ZoneVariance_RL_absdiff                     0.185049
+cerebrum_temporallobe_glszm_LargeAreaLowGrayLevelEmphasis_RL_absdiff    0.182786
+cerebrum_frontallobe_glszm_LargeAreaHighGrayLevelEmphasis_RL_absdiff    0.161707
+cerebrum_sub-lobar_firstorder_Energy_RL_absdiff                         0.143482
+cerebrum_sub-lobar_firstorder_TotalEnergy_RL_absdiff                    0.143482
+cerebrum_temporallobe_glszm_LargeAreaEmphasis_RL_absdiff                0.137608
+cerebrum_temporallobe_firstorder_90Percentile_RL_absdiff                0.088662
+cerebrum_temporallobe_firstorder_Energy_RL_absdiff                      0.045276
+cerebrum_temporallobe_firstorder_TotalEnergy_RL_absdiff                 0.045276
+cerebrum_temporallobe_firstorder_RootMeanSquared_RL_absdiff             0.044437
 
 FULL RANKED FEATURE LIST:
 ---------------------------------------------
-gcs                                                                     1.303262
-keppra                                                                  0.450269
-cerebrum_limbiclobe_ngtdm_Coarseness_RL_absdiff                         0.380850
-cerebrum_temporallobe_glszm_LargeAreaLowGrayLevelEmphasis_RL_absdiff    0.256528
-rightcerebrum_temporallobe_glcm_Imc2                                    0.234146
-cerebrum_sub-lobar_firstorder_Median_RL_absdiff                         0.188874
-cerebrum_sub-lobar_firstorder_Mean_RL_absdiff                           0.185506
-cerebrum_sub-lobar_firstorder_RootMeanSquared_RL_absdiff                0.183474
-cerebrum_temporallobe_firstorder_RootMeanSquared_RL_absdiff             0.177937
-cerebrum_sub-lobar_firstorder_Energy_RL_absdiff                         0.155198
-cerebrum_sub-lobar_firstorder_TotalEnergy_RL_absdiff                    0.155198
-cerebrum_temporallobe_firstorder_Energy_RL_absdiff                      0.133828
-cerebrum_temporallobe_firstorder_TotalEnergy_RL_absdiff                 0.133828
-cerebrum_frontallobe_glszm_LargeAreaHighGrayLevelEmphasis_RL_absdiff    0.130250
-cerebrum_frontallobe_glszm_LargeAreaEmphasis_RL_absdiff                 0.119830
-cerebrum_frontallobe_glszm_ZoneVariance_RL_absdiff                      0.117010
-cerebrum_frontallobe_glszm_LargeAreaLowGrayLevelEmphasis_RL_absdiff     0.071956
-cerebrum_temporallobe_firstorder_90Percentile_RL_absdiff                0.055676
-cerebrum_temporallobe_glszm_ZoneVariance_RL_absdiff                     0.017751
-cerebrum_temporallobe_glszm_LargeAreaEmphasis_RL_absdiff                0.016901
+cerebrum_limbiclobe_ngtdm_Coarseness_RL_absdiff                         0.507890
+cerebrum_sub-lobar_firstorder_Mean_RL_absdiff                           0.445481
+cerebrum_temporallobe_glcm_Autocorrelation_RL_absdiff                   0.400313
+rightcerebrum_temporallobe_glcm_Imc2                                    0.381202
+cerebrum_sub-lobar_firstorder_Median_RL_absdiff                         0.353233
+cerebrum_frontallobe_glszm_LargeAreaLowGrayLevelEmphasis_RL_absdiff     0.352847
+cerebrum_temporallobe_gldm_HighGrayLevelEmphasis_RL_absdiff             0.273946
+cerebrum_frontallobe_glszm_LargeAreaEmphasis_RL_absdiff                 0.244618
+cerebrum_frontallobe_glszm_ZoneVariance_RL_absdiff                      0.241206
+cerebrum_sub-lobar_firstorder_RootMeanSquared_RL_absdiff                0.211967
+cerebrum_temporallobe_glszm_ZoneVariance_RL_absdiff                     0.185049
+cerebrum_temporallobe_glszm_LargeAreaLowGrayLevelEmphasis_RL_absdiff    0.182786
+cerebrum_frontallobe_glszm_LargeAreaHighGrayLevelEmphasis_RL_absdiff    0.161707
+cerebrum_sub-lobar_firstorder_Energy_RL_absdiff                         0.143482
+cerebrum_sub-lobar_firstorder_TotalEnergy_RL_absdiff                    0.143482
+cerebrum_temporallobe_glszm_LargeAreaEmphasis_RL_absdiff                0.137608
+cerebrum_temporallobe_firstorder_90Percentile_RL_absdiff                0.088662
+cerebrum_temporallobe_firstorder_Energy_RL_absdiff                      0.045276
+cerebrum_temporallobe_firstorder_TotalEnergy_RL_absdiff                 0.045276
+cerebrum_temporallobe_firstorder_RootMeanSquared_RL_absdiff             0.044437
 
 ALL SELECTED FEATURES (ordered):
 ---------------------------------------------
-  1. gcs
-  2. keppra
-  3. cerebrum_limbiclobe_ngtdm_Coarseness_RL_absdiff
-  4. cerebrum_temporallobe_glszm_LargeAreaLowGrayLevelEmphasis_RL_absdiff
-  5. rightcerebrum_temporallobe_glcm_Imc2
-  6. cerebrum_sub-lobar_firstorder_Median_RL_absdiff
-  7. cerebrum_sub-lobar_firstorder_Mean_RL_absdiff
-  8. cerebrum_sub-lobar_firstorder_RootMeanSquared_RL_absdiff
-  9. cerebrum_temporallobe_firstorder_RootMeanSquared_RL_absdiff
- 10. cerebrum_sub-lobar_firstorder_Energy_RL_absdiff
- 11. cerebrum_sub-lobar_firstorder_TotalEnergy_RL_absdiff
- 12. cerebrum_temporallobe_firstorder_Energy_RL_absdiff
- 13. cerebrum_temporallobe_firstorder_TotalEnergy_RL_absdiff
- 14. cerebrum_frontallobe_glszm_LargeAreaHighGrayLevelEmphasis_RL_absdiff
- 15. cerebrum_frontallobe_glszm_LargeAreaEmphasis_RL_absdiff
- 16. cerebrum_frontallobe_glszm_ZoneVariance_RL_absdiff
- 17. cerebrum_frontallobe_glszm_LargeAreaLowGrayLevelEmphasis_RL_absdiff
- 18. cerebrum_temporallobe_firstorder_90Percentile_RL_absdiff
- 19. cerebrum_temporallobe_glszm_ZoneVariance_RL_absdiff
- 20. cerebrum_temporallobe_glszm_LargeAreaEmphasis_RL_absdiff
+  1. cerebrum_limbiclobe_ngtdm_Coarseness_RL_absdiff
+  2. cerebrum_sub-lobar_firstorder_Mean_RL_absdiff
+  3. cerebrum_temporallobe_glcm_Autocorrelation_RL_absdiff
+  4. rightcerebrum_temporallobe_glcm_Imc2
+  5. cerebrum_sub-lobar_firstorder_Median_RL_absdiff
+  6. cerebrum_frontallobe_glszm_LargeAreaLowGrayLevelEmphasis_RL_absdiff
+  7. cerebrum_temporallobe_gldm_HighGrayLevelEmphasis_RL_absdiff
+  8. cerebrum_frontallobe_glszm_LargeAreaEmphasis_RL_absdiff
+  9. cerebrum_frontallobe_glszm_ZoneVariance_RL_absdiff
+ 10. cerebrum_sub-lobar_firstorder_RootMeanSquared_RL_absdiff
+ 11. cerebrum_temporallobe_glszm_ZoneVariance_RL_absdiff
+ 12. cerebrum_temporallobe_glszm_LargeAreaLowGrayLevelEmphasis_RL_absdiff
+ 13. cerebrum_frontallobe_glszm_LargeAreaHighGrayLevelEmphasis_RL_absdiff
+ 14. cerebrum_sub-lobar_firstorder_Energy_RL_absdiff
+ 15. cerebrum_sub-lobar_firstorder_TotalEnergy_RL_absdiff
+ 16. cerebrum_temporallobe_glszm_LargeAreaEmphasis_RL_absdiff
+ 17. cerebrum_temporallobe_firstorder_90Percentile_RL_absdiff
+ 18. cerebrum_temporallobe_firstorder_Energy_RL_absdiff
+ 19. cerebrum_temporallobe_firstorder_TotalEnergy_RL_absdiff
+ 20. cerebrum_temporallobe_firstorder_RootMeanSquared_RL_absdiff
